@@ -17,9 +17,13 @@ import path from 'node:path';
 
 const KEY_ID = 'WT2G4S7Z3U';
 const ISSUER_ID = '410b5a97-08bd-4989-85d9-c2e3e27954da';
-const KEY_PATH =
-  process.env.ASC_KEY_PATH ||
-  path.join(os.homedir(), 'Documents/Text Vaults/IronRoutine-Keys/AuthKey_WT2G4S7Z3U.p8');
+const KEY_CANDIDATES = [
+  process.env.ASC_KEY_PATH,
+  path.join(os.homedir(), 'Documents/Text Vaults/Klucze Aplikacji/IronRoutine/AuthKey_WT2G4S7Z3U.p8'),
+  path.join(os.homedir(), 'Documents/Text Vaults/Klucze Aplikacji/RiftDaily/AuthKey_WT2G4S7Z3U.p8'),
+  path.join(os.homedir(), 'Documents/Text Vaults/IronRoutine-Keys/AuthKey_WT2G4S7Z3U.p8'),
+].filter(Boolean);
+const KEY_PATH = KEY_CANDIDATES.find((p) => fs.existsSync(p)) || KEY_CANDIDATES[0];
 const BUNDLE_ID = 'pl.matique.riftdaily';
 const API_BASE = 'https://api.appstoreconnect.apple.com';
 const ROOT = path.resolve(import.meta.dirname, '..');
